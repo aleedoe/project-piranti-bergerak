@@ -1,0 +1,1861 @@
+openapi: 3.1.0
+info:
+  title: Campus Academic System API
+  version: 0.1.0
+paths:
+  /api/v1/auth/login:
+    post:
+      tags:
+      - Auth
+      summary: Login
+      operationId: login_api_v1_auth_login_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/auth/register:
+    post:
+      tags:
+      - Auth
+      summary: Register
+      operationId: register_api_v1_auth_register_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/auth/me:
+    get:
+      tags:
+      - Auth
+      summary: Me
+      operationId: me_api_v1_auth_me_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthUserOut'
+      security:
+      - HTTPBearer: []
+  /api/v1/users/me:
+    get:
+      tags:
+      - Users
+      summary: Read Current User
+      operationId: read_current_user_api_v1_users_me_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+      security:
+      - HTTPBearer: []
+    patch:
+      tags:
+      - Users
+      summary: Update Current User
+      operationId: update_current_user_api_v1_users_me_patch
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdate'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /api/v1/students:
+    get:
+      tags:
+      - Students
+      summary: List Students
+      operationId: list_students_api_v1_students_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/StudentOut'
+                type: array
+                title: Response List Students Api V1 Students Get
+      security:
+      - HTTPBearer: []
+  /api/v1/lecturers:
+    get:
+      tags:
+      - Lecturers
+      summary: List Lecturers
+      operationId: list_lecturers_api_v1_lecturers_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/LecturerOut'
+                type: array
+                title: Response List Lecturers Api V1 Lecturers Get
+      security:
+      - HTTPBearer: []
+  /api/v1/academic/periods:
+    get:
+      tags:
+      - Academic
+      summary: List Academic Periods
+      operationId: list_academic_periods_api_v1_academic_periods_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/AcademicPeriodOut'
+                type: array
+                title: Response List Academic Periods Api V1 Academic Periods Get
+      security:
+      - HTTPBearer: []
+    post:
+      tags:
+      - Academic
+      summary: Create Academic Period
+      operationId: create_academic_period_api_v1_academic_periods_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AcademicPeriodCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcademicPeriodOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /api/v1/courses:
+    get:
+      tags:
+      - Courses & Materials
+      summary: List Courses
+      operationId: list_courses_api_v1_courses_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: search
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Search
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CourseOut'
+                title: Response List Courses Api V1 Courses Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - Courses & Materials
+      summary: Create Course
+      operationId: create_course_api_v1_courses_post
+      security:
+      - HTTPBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/courses/materials/recent:
+    get:
+      tags:
+      - Courses & Materials
+      summary: List Recent Materials
+      operationId: list_recent_materials_api_v1_courses_materials_recent_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/CourseMaterialOut'
+                type: array
+                title: Response List Recent Materials Api V1 Courses Materials Recent
+                  Get
+      security:
+      - HTTPBearer: []
+  /api/v1/courses/{course_id}:
+    get:
+      tags:
+      - Courses & Materials
+      summary: Get Course
+      operationId: get_course_api_v1_courses__course_id__get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Course Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    patch:
+      tags:
+      - Courses & Materials
+      summary: Update Course
+      operationId: update_course_api_v1_courses__course_id__patch
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Course Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - Courses & Materials
+      summary: Delete Course
+      operationId: delete_course_api_v1_courses__course_id__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Course Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/courses/{course_id}/materials:
+    get:
+      tags:
+      - Courses & Materials
+      summary: List Course Materials
+      operationId: list_course_materials_api_v1_courses__course_id__materials_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Course Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CourseMaterialOut'
+                title: Response List Course Materials Api V1 Courses  Course Id  Materials
+                  Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - Courses & Materials
+      summary: Create Course Material
+      operationId: create_course_material_api_v1_courses__course_id__materials_post
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Course Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseMaterialCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseMaterialOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/courses/{course_id}/materials/{material_id}:
+    patch:
+      tags:
+      - Courses & Materials
+      summary: Update Course Material
+      operationId: update_course_material_api_v1_courses__course_id__materials__material_id__patch
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Course Id
+      - name: material_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Material Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseMaterialUpdate'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CourseMaterialOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    delete:
+      tags:
+      - Courses & Materials
+      summary: Delete Course Material
+      operationId: delete_course_material_api_v1_courses__course_id__materials__material_id__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Course Id
+      - name: material_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Material Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/schedules:
+    get:
+      tags:
+      - Schedules
+      summary: List Schedules
+      operationId: list_schedules_api_v1_schedules_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Course Id
+      - name: my_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+          title: My Only
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ScheduleOut'
+                title: Response List Schedules Api V1 Schedules Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - Schedules
+      summary: Create Schedule
+      operationId: create_schedule_api_v1_schedules_post
+      security:
+      - HTTPBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/schedules/{schedule_id}:
+    delete:
+      tags:
+      - Schedules
+      summary: Delete Schedule
+      operationId: delete_schedule_api_v1_schedules__schedule_id__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: schedule_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Schedule Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/enrollments/my:
+    get:
+      tags:
+      - Enrollments
+      summary: My Enrollments
+      operationId: my_enrollments_api_v1_enrollments_my_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/EnrollmentOut'
+                type: array
+                title: Response My Enrollments Api V1 Enrollments My Get
+      security:
+      - HTTPBearer: []
+  /api/v1/enrollments:
+    post:
+      tags:
+      - Enrollments
+      summary: Enroll Course
+      operationId: enroll_course_api_v1_enrollments_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnrollmentCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnrollmentOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /api/v1/enrollments/{course_id}:
+    delete:
+      tags:
+      - Enrollments
+      summary: Drop Course
+      operationId: drop_course_api_v1_enrollments__course_id__delete
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Course Id
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/enrollments/course/{course_id}:
+    get:
+      tags:
+      - Enrollments
+      summary: List Course Enrollments
+      operationId: list_course_enrollments_api_v1_enrollments_course__course_id__get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: path
+        required: true
+        schema:
+          type: integer
+          title: Course Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EnrollmentOut'
+                title: Response List Course Enrollments Api V1 Enrollments Course  Course
+                  Id  Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/attendance/sessions:
+    get:
+      tags:
+      - Attendance
+      summary: List Attendance Sessions
+      operationId: list_attendance_sessions_api_v1_attendance_sessions_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Course Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AttendanceSessionOut'
+                title: Response List Attendance Sessions Api V1 Attendance Sessions
+                  Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - Attendance
+      summary: Create Attendance Session
+      operationId: create_attendance_session_api_v1_attendance_sessions_post
+      security:
+      - HTTPBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttendanceSessionCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttendanceSessionOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/assessments/grades:
+    get:
+      tags:
+      - Assessments
+      summary: List Grades
+      operationId: list_grades_api_v1_assessments_grades_get
+      security:
+      - HTTPBearer: []
+      parameters:
+      - name: course_id
+        in: query
+        required: false
+        schema:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Course Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssessmentGradeOut'
+                title: Response List Grades Api V1 Assessments Grades Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+    post:
+      tags:
+      - Assessments
+      summary: Create Grade
+      operationId: create_grade_api_v1_assessments_grades_post
+      security:
+      - HTTPBearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssessmentGradeCreate'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentGradeOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/v1/announcements:
+    get:
+      tags:
+      - Announcements
+      summary: List Announcements
+      operationId: list_announcements_api_v1_announcements_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/AnnouncementOut'
+                type: array
+                title: Response List Announcements Api V1 Announcements Get
+      security:
+      - HTTPBearer: []
+    post:
+      tags:
+      - Announcements
+      summary: Create Announcement
+      operationId: create_announcement_api_v1_announcements_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnnouncementCreate'
+        required: true
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnnouncementOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      security:
+      - HTTPBearer: []
+  /health:
+    get:
+      tags:
+      - Health
+      summary: Health Check
+      operationId: health_check_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+components:
+  schemas:
+    AcademicPeriodCreate:
+      properties:
+        name:
+          type: string
+          title: Name
+        year:
+          type: integer
+          title: Year
+        semester_type:
+          type: string
+          title: Semester Type
+          default: Odd
+        is_active:
+          type: boolean
+          title: Is Active
+          default: true
+      type: object
+      required:
+      - name
+      - year
+      title: AcademicPeriodCreate
+    AcademicPeriodOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        name:
+          type: string
+          title: Name
+        year:
+          type: integer
+          title: Year
+        semester_type:
+          type: string
+          title: Semester Type
+        is_active:
+          type: boolean
+          title: Is Active
+      type: object
+      required:
+      - id
+      - name
+      - year
+      - semester_type
+      - is_active
+      title: AcademicPeriodOut
+    AnnouncementCreate:
+      properties:
+        title:
+          type: string
+          maxLength: 255
+          minLength: 2
+          title: Title
+        content:
+          type: string
+          minLength: 2
+          title: Content
+        course_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Course Id
+      type: object
+      required:
+      - title
+      - content
+      title: AnnouncementCreate
+    AnnouncementOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        title:
+          type: string
+          title: Title
+        content:
+          type: string
+          title: Content
+        course_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Course Id
+        course_code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Course Code
+        author_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Author Name
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - title
+      - content
+      - created_at
+      title: AnnouncementOut
+    AssessmentGradeCreate:
+      properties:
+        course_id:
+          type: integer
+          title: Course Id
+        student_id:
+          type: integer
+          title: Student Id
+        title:
+          type: string
+          maxLength: 120
+          minLength: 1
+          title: Title
+        score:
+          type: number
+          maximum: 100.0
+          minimum: 0.0
+          title: Score
+        max_score:
+          type: number
+          exclusiveMinimum: 0.0
+          title: Max Score
+          default: 100.0
+      type: object
+      required:
+      - course_id
+      - student_id
+      - title
+      - score
+      title: AssessmentGradeCreate
+    AssessmentGradeOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        course_id:
+          type: integer
+          title: Course Id
+        student_id:
+          type: integer
+          title: Student Id
+        course_code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Course Code
+        course_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Course Name
+        student_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Student Name
+        student_nim:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Student Nim
+        title:
+          type: string
+          title: Title
+        score:
+          type: number
+          title: Score
+        max_score:
+          type: number
+          title: Max Score
+        letter_grade:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Letter Grade
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      type: object
+      required:
+      - id
+      - course_id
+      - student_id
+      - title
+      - score
+      - max_score
+      - updated_at
+      title: AssessmentGradeOut
+    AttendanceRecordInput:
+      properties:
+        student_id:
+          type: integer
+          title: Student Id
+        status:
+          $ref: '#/components/schemas/AttendanceStatus'
+          default: present
+        note:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Note
+      type: object
+      required:
+      - student_id
+      title: AttendanceRecordInput
+    AttendanceSessionCreate:
+      properties:
+        course_id:
+          type: integer
+          title: Course Id
+        session_date:
+          type: string
+          title: Session Date
+        topic:
+          type: string
+          title: Topic
+        records:
+          items:
+            $ref: '#/components/schemas/AttendanceRecordInput'
+          type: array
+          title: Records
+          default: []
+      type: object
+      required:
+      - course_id
+      - session_date
+      - topic
+      title: AttendanceSessionCreate
+    AttendanceSessionOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        course_id:
+          type: integer
+          title: Course Id
+        session_date:
+          type: string
+          title: Session Date
+        topic:
+          type: string
+          title: Topic
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        records_count:
+          type: integer
+          title: Records Count
+          default: 0
+      type: object
+      required:
+      - id
+      - course_id
+      - session_date
+      - topic
+      - created_at
+      title: AttendanceSessionOut
+    AttendanceStatus:
+      type: string
+      enum:
+      - present
+      - absent
+      - excused
+      title: AttendanceStatus
+    AuthUserOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        email:
+          type: string
+          format: email
+          title: Email
+        full_name:
+          type: string
+          title: Full Name
+        role:
+          type: string
+          title: Role
+        is_active:
+          type: boolean
+          title: Is Active
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        student_profile:
+          anyOf:
+          - $ref: '#/components/schemas/StudentOut'
+          - type: 'null'
+        lecturer_profile:
+          anyOf:
+          - $ref: '#/components/schemas/LecturerOut'
+          - type: 'null'
+      type: object
+      required:
+      - id
+      - email
+      - full_name
+      - role
+      - is_active
+      - created_at
+      title: AuthUserOut
+    CourseCreate:
+      properties:
+        code:
+          type: string
+          maxLength: 32
+          minLength: 2
+          title: Code
+        name:
+          type: string
+          maxLength: 255
+          minLength: 2
+          title: Name
+        credits:
+          type: integer
+          maximum: 8.0
+          minimum: 1.0
+          title: Credits
+          default: 3
+        semester:
+          type: integer
+          maximum: 14.0
+          minimum: 1.0
+          title: Semester
+          default: 1
+        description:
+          type: string
+          title: Description
+          default: ''
+        capacity:
+          type: integer
+          maximum: 300.0
+          minimum: 1.0
+          title: Capacity
+          default: 40
+        academic_period_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Academic Period Id
+        schedules:
+          items:
+            $ref: '#/components/schemas/ScheduleInlineCreate'
+          type: array
+          title: Schedules
+      type: object
+      required:
+      - code
+      - name
+      title: CourseCreate
+    CourseMaterialCreate:
+      properties:
+        title:
+          type: string
+          maxLength: 255
+          minLength: 2
+          title: Title
+        material_type:
+          $ref: '#/components/schemas/MaterialType'
+          default: note
+        week_number:
+          type: integer
+          maximum: 20.0
+          minimum: 1.0
+          title: Week Number
+          default: 1
+        content:
+          type: string
+          title: Content
+          default: ''
+        resource_url:
+          anyOf:
+          - type: string
+            maxLength: 512
+          - type: 'null'
+          title: Resource Url
+      type: object
+      required:
+      - title
+      title: CourseMaterialCreate
+    CourseMaterialOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        course_id:
+          type: integer
+          title: Course Id
+        author_user_id:
+          type: integer
+          title: Author User Id
+        author_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Author Name
+        author_role:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Author Role
+        title:
+          type: string
+          title: Title
+        material_type:
+          type: string
+          title: Material Type
+        week_number:
+          type: integer
+          title: Week Number
+        content:
+          type: string
+          title: Content
+        resource_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Resource Url
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - course_id
+      - author_user_id
+      - title
+      - material_type
+      - week_number
+      - content
+      - created_at
+      title: CourseMaterialOut
+    CourseMaterialUpdate:
+      properties:
+        title:
+          anyOf:
+          - type: string
+            maxLength: 255
+            minLength: 2
+          - type: 'null'
+          title: Title
+        material_type:
+          anyOf:
+          - $ref: '#/components/schemas/MaterialType'
+          - type: 'null'
+        week_number:
+          anyOf:
+          - type: integer
+            maximum: 20.0
+            minimum: 1.0
+          - type: 'null'
+          title: Week Number
+        content:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Content
+        resource_url:
+          anyOf:
+          - type: string
+            maxLength: 512
+          - type: 'null'
+          title: Resource Url
+      type: object
+      title: CourseMaterialUpdate
+    CourseOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        code:
+          type: string
+          title: Code
+        name:
+          type: string
+          title: Name
+        credits:
+          type: integer
+          title: Credits
+        semester:
+          type: integer
+          title: Semester
+        description:
+          type: string
+          title: Description
+        capacity:
+          type: integer
+          title: Capacity
+        lecturer_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Lecturer Id
+        lecturer_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Lecturer Name
+        academic_period_id:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Academic Period Id
+        enrolled_count:
+          type: integer
+          title: Enrolled Count
+          default: 0
+        materials_count:
+          type: integer
+          title: Materials Count
+          default: 0
+        is_enrolled:
+          type: boolean
+          title: Is Enrolled
+          default: false
+        schedules:
+          items:
+            $ref: '#/components/schemas/ScheduleInlineOut'
+          type: array
+          title: Schedules
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - code
+      - name
+      - credits
+      - semester
+      - description
+      - capacity
+      - created_at
+      title: CourseOut
+    CourseUpdate:
+      properties:
+        code:
+          anyOf:
+          - type: string
+            maxLength: 32
+            minLength: 2
+          - type: 'null'
+          title: Code
+        name:
+          anyOf:
+          - type: string
+            maxLength: 255
+            minLength: 2
+          - type: 'null'
+          title: Name
+        credits:
+          anyOf:
+          - type: integer
+            maximum: 8.0
+            minimum: 1.0
+          - type: 'null'
+          title: Credits
+        semester:
+          anyOf:
+          - type: integer
+            maximum: 14.0
+            minimum: 1.0
+          - type: 'null'
+          title: Semester
+        description:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Description
+        capacity:
+          anyOf:
+          - type: integer
+            maximum: 300.0
+            minimum: 1.0
+          - type: 'null'
+          title: Capacity
+      type: object
+      title: CourseUpdate
+    EnrollmentCreate:
+      properties:
+        course_id:
+          type: integer
+          title: Course Id
+      type: object
+      required:
+      - course_id
+      title: EnrollmentCreate
+    EnrollmentOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        student_id:
+          type: integer
+          title: Student Id
+        course_id:
+          type: integer
+          title: Course Id
+        status:
+          type: string
+          title: Status
+        enrolled_at:
+          type: string
+          format: date-time
+          title: Enrolled At
+        course_code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Course Code
+        course_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Course Name
+        credits:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Credits
+        student_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Student Name
+        student_nim:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Student Nim
+      type: object
+      required:
+      - id
+      - student_id
+      - course_id
+      - status
+      - enrolled_at
+      title: EnrollmentOut
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    LecturerOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        user_id:
+          type: integer
+          title: User Id
+        nidn:
+          type: string
+          title: Nidn
+        department:
+          type: string
+          title: Department
+        title:
+          type: string
+          title: Title
+        full_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Full Name
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+      type: object
+      required:
+      - id
+      - user_id
+      - nidn
+      - department
+      - title
+      title: LecturerOut
+    LoginRequest:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        password:
+          type: string
+          minLength: 4
+          title: Password
+      type: object
+      required:
+      - email
+      - password
+      title: LoginRequest
+    MaterialType:
+      type: string
+      enum:
+      - slide
+      - note
+      - reading
+      - assignment
+      - video
+      - link
+      title: MaterialType
+    RegisterRequest:
+      properties:
+        email:
+          type: string
+          format: email
+          title: Email
+        full_name:
+          type: string
+          maxLength: 255
+          minLength: 2
+          title: Full Name
+        password:
+          type: string
+          minLength: 6
+          title: Password
+        role:
+          $ref: '#/components/schemas/UserRole'
+          default: student
+        nim:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Nim
+        program_study:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Program Study
+          default: Informatics
+        semester:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Semester
+          default: 1
+        nidn:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Nidn
+        department:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Department
+          default: Computer Science
+        title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Title
+          default: Lecturer
+      type: object
+      required:
+      - email
+      - full_name
+      - password
+      title: RegisterRequest
+    ScheduleCreate:
+      properties:
+        course_id:
+          type: integer
+          title: Course Id
+        day_of_week:
+          type: string
+          title: Day Of Week
+        start_time:
+          type: string
+          title: Start Time
+        end_time:
+          type: string
+          title: End Time
+        room:
+          type: string
+          title: Room
+          default: Room 101
+      type: object
+      required:
+      - course_id
+      - day_of_week
+      - start_time
+      - end_time
+      title: ScheduleCreate
+    ScheduleInlineCreate:
+      properties:
+        day_of_week:
+          type: string
+          title: Day Of Week
+          default: Monday
+        start_time:
+          type: string
+          title: Start Time
+          default: 08:00
+        end_time:
+          type: string
+          title: End Time
+          default: '10:00'
+        room:
+          type: string
+          title: Room
+          default: Room 101
+      type: object
+      title: ScheduleInlineCreate
+    ScheduleInlineOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        day_of_week:
+          type: string
+          title: Day Of Week
+        start_time:
+          type: string
+          title: Start Time
+        end_time:
+          type: string
+          title: End Time
+        room:
+          type: string
+          title: Room
+      type: object
+      required:
+      - id
+      - day_of_week
+      - start_time
+      - end_time
+      - room
+      title: ScheduleInlineOut
+    ScheduleOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        course_id:
+          type: integer
+          title: Course Id
+        course_code:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Course Code
+        course_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Course Name
+        day_of_week:
+          type: string
+          title: Day Of Week
+        start_time:
+          type: string
+          title: Start Time
+        end_time:
+          type: string
+          title: End Time
+        room:
+          type: string
+          title: Room
+      type: object
+      required:
+      - id
+      - course_id
+      - day_of_week
+      - start_time
+      - end_time
+      - room
+      title: ScheduleOut
+    StudentOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        user_id:
+          type: integer
+          title: User Id
+        nim:
+          type: string
+          title: Nim
+        program_study:
+          type: string
+          title: Program Study
+        semester:
+          type: integer
+          title: Semester
+        full_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Full Name
+        email:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Email
+      type: object
+      required:
+      - id
+      - user_id
+      - nim
+      - program_study
+      - semester
+      title: StudentOut
+    TokenResponse:
+      properties:
+        access_token:
+          type: string
+          title: Access Token
+        token_type:
+          type: string
+          title: Token Type
+          default: bearer
+        user:
+          $ref: '#/components/schemas/AuthUserOut'
+      type: object
+      required:
+      - access_token
+      - user
+      title: TokenResponse
+    UserOut:
+      properties:
+        id:
+          type: integer
+          title: Id
+        email:
+          type: string
+          format: email
+          title: Email
+        full_name:
+          type: string
+          title: Full Name
+        role:
+          type: string
+          title: Role
+        is_active:
+          type: boolean
+          title: Is Active
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - id
+      - email
+      - full_name
+      - role
+      - is_active
+      - created_at
+      title: UserOut
+    UserRole:
+      type: string
+      enum:
+      - student
+      - lecturer
+      title: UserRole
+    UserUpdate:
+      properties:
+        full_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Full Name
+      type: object
+      title: UserUpdate
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      scheme: bearer
