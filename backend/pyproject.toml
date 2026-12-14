@@ -1,0 +1,20 @@
+[project]
+name = "campus-backend"
+version = "0.1.0"
+description = "Campus Academic System Backend API (FastAPI + SQLite)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "sqlalchemy>=2.0.36",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.8.0",
+    "python-dotenv>=1.0.0",
+    "PyJWT>=2.10.0",
+    "email-validator>=2.2.0",
+    "PyYAML>=6.0.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
