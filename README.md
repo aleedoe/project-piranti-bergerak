@@ -39,6 +39,115 @@ A multi-platform campus academic management system designed for **students** and
 
 ---
 
+## Architectural Layer Tree
+
+```text
+task/
+├── README.md
+├── backend/                                # Backend API & Core Services (Python)
+│   ├── app/
+│   │   ├── main.py                         # Application entry point
+│   │   ├── api/                            # HTTP / REST presentation layer
+│   │   ├── core/                           # Cross-cutting infrastructure layer
+│   │   │   ├── config.py
+│   │   │   ├── dependencies.py
+│   │   │   ├── exceptions.py
+│   │   │   ├── extensions.py
+│   │   │   ├── middleware.py
+│   │   │   ├── permissions.py
+│   │   │   └── security.py
+│   │   ├── modules/                        # Domain feature modules layer
+│   │   │   ├── academic/
+│   │   │   ├── announcements/
+│   │   │   ├── assessments/
+│   │   │   ├── attendance/
+│   │   │   ├── auth/
+│   │   │   ├── courses/
+│   │   │   ├── enrollments/
+│   │   │   ├── lecturers/
+│   │   │   ├── schedules/
+│   │   │   ├── students/
+│   │   │   └── users/
+│   │   └── shared/                         # Shared kernel layer
+│   │       ├── constants/
+│   │       ├── enums/
+│   │       ├── interfaces/
+│   │       └── utils/
+│   ├── docs/
+│   │   └── api/
+│   │       └── openapi.yaml                # OpenAPI specification
+│   ├── migrations/                         # Database migrations
+│   ├── requirements/                       # Python dependencies
+│   ├── scripts/                            # Maintenance & utility scripts
+│   ├── tests/                              # Backend test suite
+│   ├── config.py
+│   ├── pyproject.toml
+│   └── run.py
+│
+└── frontend/
+    ├── mobile/                             # Student Mobile App (Flutter / Dart)
+    │   ├── lib/
+    │   │   ├── main.dart                   # App entry point
+    │   │   ├── bootstrap.dart              # Startup initialization
+    │   │   ├── di/
+    │   │   │   └── injection.dart          # Dependency injection setup
+    │   │   ├── core/                       # Core infrastructure (network, storage, routing, theme)
+    │   │   ├── features/                   # Student-facing feature modules
+    │   │   └── shared/                     # Shared widgets, models, and utilities
+    │   ├── assets/
+    │   ├── test/
+    │   ├── android/ | ios/ | web/ | windows/ | macos/ | linux/
+    │   └── pubspec.yaml
+    │
+    └── website/                            # Lecturer Web Portal (Next.js / TypeScript)
+        ├── app/                            # App Router & Pages layer
+        │   ├── layout.tsx
+        │   ├── globals.css
+        │   ├── page.tsx
+        │   ├── (auth)/                     # Unauthenticated routes
+        │   │   ├── login/page.tsx
+        │   │   └── forgot-password/page.tsx
+        │   └── (dashboard)/                # Authenticated lecturer workspace
+        │       ├── layout.tsx
+        │       ├── dashboard/
+        │       ├── courses/
+        │       ├── schedules/
+        │       ├── attendance/
+        │       ├── grades/
+        │       └── profile/
+        ├── features/                       # Domain feature modules
+        │   ├── auth/
+        │   │   ├── components/
+        │   │   ├── hooks/
+        │   │   ├── schemas/
+        │   │   ├── services/
+        │   │   └── types/
+        │   ├── dashboard/
+        │   ├── courses/
+        │   ├── schedules/
+        │   ├── attendance/
+        │   └── grades/
+        ├── components/                     # Shared UI & layout components
+        │   ├── ui/button.tsx
+        │   ├── common/
+        │   └── layout/
+        ├── lib/                            # Infrastructure & shared utilities
+        │   ├── api/
+        │   ├── auth/
+        │   ├── validations/
+        │   └── utils.ts
+        ├── hooks/                          # Global React hooks
+        ├── types/                          # Global TypeScript types
+        ├── config/                         # App configuration
+        ├── public/
+        ├── components.json
+        ├── next.config.ts
+        ├── package.json
+        └── tsconfig.json
+```
+
+---
+
 ## Layer 1: Backend (`backend/`)
 
 The backend follows a **modular monolith / layered architecture** in Python (`venv` configured with Python 3.13), separating HTTP routing, domain modules, cross-cutting core infrastructure, and shared utilities.
